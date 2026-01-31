@@ -18,10 +18,10 @@ const Products = () => {
     const handleLogout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('firstName');
-        
+
         // Dispatch custom event to notify App.jsx
         window.dispatchEvent(new Event('tokenUpdated'));
-        
+
         navigate('/login');
     };
 
@@ -37,7 +37,7 @@ const Products = () => {
                 navigate('/login');
                 return;
             }
-            const response = await axios.get('http://localhost:5000/api/products', {
+            const response = await axios.get('https://intern-assignment-1-r6dh.onrender.com/api/products', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setProducts(response.data);
@@ -53,7 +53,7 @@ const Products = () => {
         if (window.confirm('Are you sure you want to delete this product?')) {
             try {
                 const token = localStorage.getItem('token');
-                await axios.delete(`http://localhost:5000/api/products/${id}`, {
+                await axios.delete(`https://intern-assignment-1-r6dh.onrender.com/api/products/${id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 alert('Product deleted successfully!');
@@ -71,17 +71,17 @@ const Products = () => {
         if (filters.featuredOnly && !product.featured) {
             return false;
         }
-        
+
         // Filter by max price
         if (filters.maxPrice && product.price > parseFloat(filters.maxPrice)) {
             return false;
         }
-        
+
         // Filter by min rating
         if (filters.minRating && (!product.rating || product.rating < parseFloat(filters.minRating))) {
             return false;
         }
-        
+
         return true;
     });
 
@@ -128,20 +128,20 @@ const Products = () => {
                     <div className="filters-container">
                         <div className="filter-item">
                             <label>
-                                <input 
-                                    type="checkbox" 
-                                    name="featuredOnly" 
-                                    checked={filters.featuredOnly} 
-                                    onChange={handleFilterChange} 
+                                <input
+                                    type="checkbox"
+                                    name="featuredOnly"
+                                    checked={filters.featuredOnly}
+                                    onChange={handleFilterChange}
                                 />
                                 Show Featured Only
                             </label>
                         </div>
                         <div className="filter-item">
                             <label>Max Price:</label>
-                            <input 
-                                type="number" 
-                                name="maxPrice" 
+                            <input
+                                type="number"
+                                name="maxPrice"
                                 placeholder="Enter max price"
                                 value={filters.maxPrice}
                                 onChange={handleFilterChange}
@@ -150,9 +150,9 @@ const Products = () => {
                         </div>
                         <div className="filter-item">
                             <label>Min Rating:</label>
-                            <input 
-                                type="number" 
-                                name="minRating" 
+                            <input
+                                type="number"
+                                name="minRating"
                                 placeholder="Min rating (0-5)"
                                 step="0.1"
                                 min="0"

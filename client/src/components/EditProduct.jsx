@@ -26,7 +26,7 @@ const EditProduct = () => {
                     return;
                 }
 
-                const response = await axios.get(`http://localhost:5000/api/products/${id}`, {
+                const response = await axios.get(`https://intern-assignment-1-r6dh.onrender.com/api/products/${id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
 
@@ -77,7 +77,7 @@ const EditProduct = () => {
                 featured: product.featured
             };
 
-            await axios.put(`http://localhost:5000/api/products/${id}`, productData, {
+            await axios.put(`https://intern-assignment-1-r6dh.onrender.com/api/products/${id}`, productData, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 

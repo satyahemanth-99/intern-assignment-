@@ -10,13 +10,13 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://localhost:5000/api/auth/login', credentials);
+            const response = await axios.post('https://intern-assignment-1-r6dh.onrender.com/api/auth/login', credentials);
             localStorage.setItem('token', response.data.token);
             localStorage.setItem('firstName', response.data.firstName);
-            
+
             // Dispatch custom event to notify App.jsx
             window.dispatchEvent(new Event('tokenUpdated'));
-            
+
             navigate('/products');
         } catch (err) {
             setError('Invalid credentials');

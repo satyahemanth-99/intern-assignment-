@@ -11,7 +11,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5000/api/auth/register', credentials);
+            await axios.post('https://intern-assignment-1-r6dh.onrender.com/api/auth/register', credentials);
             setSuccess(true);
             setError('');
         } catch (err) {

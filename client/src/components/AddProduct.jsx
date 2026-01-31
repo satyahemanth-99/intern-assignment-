@@ -41,7 +41,7 @@ const AddProduct = () => {
                 featured: product.featured
             };
 
-            await axios.post('http://localhost:5000/api/products', productData, {
+            await axios.post('https://intern-assignment-1-r6dh.onrender.com/api/products', productData, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
